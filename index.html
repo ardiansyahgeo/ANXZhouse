@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rumah ANZ Bintaro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html, body{
+    height:100%;
+}
+
+/* ================= BACKGROUND SLIDER ================= */
+.slider{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* ================= OVERLAY ================= */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+    pointer-events:none; /* ⬅️ PENTING */
+}
+
+/* ================= CONTENT ================= */
+.container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.description{
+    max-width:720px;
+    font-size:1.1rem;
+    line-height:1.6;
+    opacity:0.9;
+    margin-bottom:45px;
+}
+
+/* ================= BUTTONS ================= */
+.buttons{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:60px;
+}
+
+.btn{
+    padding:18px 42px;
+    border-radius:50px;
+    font-size:1.1rem;
+    font-weight:600;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(135deg,#ff9800,#ff5722);
+    box-shadow:0 0 25px rgba(255,152,0,0.8);
+    animation:pulse 1.6s infinite;
+    transition:transform 0.3s ease;
+}
+
+.btn.secondary{
+    background:linear-gradient(135deg,#03a9f4,#00bcd4);
+    box-shadow:0 0 25px rgba(3,169,244,0.8);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes pulse{
+    0%{ box-shadow:0 0 15px rgba(255,255,255,0.4); }
+    50%{ box-shadow:0 0 35px rgba(255,255,255,0.95); }
+    100%{ box-shadow:0 0 15px rgba(255,255,255,0.4); }
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    text-align:center;
+}
+
+.footer img{
+    width:150px;
+    margin-bottom:12px;
+}
+
+.footer p{
+    font-size:0.95rem;
+    opacity:0.85;
+    line-height:1.5;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    h1{
+        font-size:2.2rem;
+    }
+    .btn{
+        width:260px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND SLIDER -->
+<div class="slider">
+    <div class="slide active" style="background-image:url('images/slide1.jpeg')"></div>
+    <div class="slide" style="background-image:url('images/slide2.jpeg')"></div>
+    <div class="slide" style="background-image:url('images/slide3.jpeg')"></div>
+    <div class="slide" style="background-image:url('images/slide4.jpeg')"></div>
+    <div class="slide" style="background-image:url('images/slide5.jpeg')"></div>
+
+</div>
+
+<div class="overlay"></div>
+
+<!-- CONTENT -->
+<div class="container">
+    <h1>Rumah ANXZ Bintaro</h1>
+
+    <p class="description">
+        Rumah ANXZ Bintaro dirancang sebagai hunian modern yang mengedepankan
+        kenyamanan, pencahayaan alami, serta tata ruang yang efisien.
+        Setiap detail dirancang untuk menciptakan keseimbangan antara fungsi
+        dan estetika arsitektur masa kini.
+    </p>
+
+    <div class="buttons">
+        <!-- LINK 3D SKETCHFAB -->
+        <a href="3d.html" target="_blank" class="btn">
+            Lihat 3D Rumah
+        </a>
+
+        <!-- LINK KE FOLDER HTML -->
+        <a href="utilitas/utilitas.html" class="btn secondary">
+            Denah & Utilitas
+        </a>
+    </div>
+
+    <div class="footer">
+        <img src="images/logo2.png" alt="Logo PT AKC">
+        <p>
+            Kontraktor: <strong>PT. AKC</strong><br>
+            Design Arsitektur: <strong>Nurhadianto</strong>
+        </p>
+    </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+}, 3000); // 1 detik
+</script>
+
+</body>
+</html>
